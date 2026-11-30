@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -370,6 +370,19 @@ body:has(.sheet):not(:has(.sheet .ft)) .toast{bottom:calc(var(--sb) + 24px)}
 
 .sofar{display:inline-block;margin-top:8px;font-size:13px;color:var(--tx2);background:var(--pill);border-radius:999px;padding:5px 12px}
 .kpis .lbl .up{font-size:12px}
+
+/* ===== fix Safari iOS: niente scorrimento laterale, niente rimbalzi, barra ferma ===== */
+html{overflow-x:hidden;overscroll-behavior:none;height:100%}
+body{overflow-x:hidden;position:relative;min-height:100%;min-height:100dvh;overscroll-behavior:none;touch-action:pan-y;background-attachment:scroll}
+#main{overflow-x:hidden;overflow-x:clip}
+.sheet .bd{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+.tabbar{transform:translateZ(0);-webkit-transform:translateZ(0)}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;width:100%;line-height:52px}
+input[type=time].gin,input[type=date].gin{height:52px}
+input::-webkit-date-and-time-value{text-align:left;min-width:0}
+input::-webkit-datetime-edit{padding:0}
+select{min-width:0;max-width:100%}
+.grid2>*,.grid3>*,.grid4>*,.row>*,.trow>*{min-width:0}
 
 </style>
 </head>
